@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Totem Digital - O Pudim Perfeito</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --gold: #FFD700;
+            --gold-light: #FFF8B0;
+            --gold-dark: #FFC800;
+            --brown: #8B4513;
+            --brown-light: #D2691E;
+            --brown-dark: #654321;
+            --cream: #FFF8E7;
+            --white: #FFFFFF;
+            --success: #32CD32;
+            --shadow: 0 5px 20px rgba(139, 69, 19, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--brown) 0%, var(--brown-dark) 100%);
+            color: var(--brown);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            touch-action: manipulation;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            height: 95vh;
+            background: var(--cream);
+            border-radius: 25px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        /* Sidebar com botões */
+        .sidebar {
+            width: 80px;
+            background: var(--brown);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 0;
+            border-right: 3px solid var(--gold);
+        }
+
+        .sidebar-btn {
+            width: 60px;
+            height: 60px;
+            background: transparent;
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            color: var(--gold);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .sidebar-btn:hover {
+            background: var(--gold);
+            color: var(--brown);
+            transform: translateX(5px);
+        }
+
+        .sidebar-btn.active {
+            background: var(--gold);
+            color: var(--brown);
+            transform: translateX(5px);
+        }
+
+        .sidebar-btn::after {
+            content: attr(title);
+            position: absolute;
+            left: 70px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--brown);
+            color: var(--gold);
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            border: 2px solid var(--gold);
+            z-index: 100;
+        }
+
+        .sidebar-btn:hover::after {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Conteúdo Principal */
+        .main-content {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .screen-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 30px;
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(30px);
+            transition: var(--transition);
+            pointer-events: none;
+        }
+
+        .screen.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+            pointer-events: all;
+        }
+
+        /* Tela 1 - Bem-vindo */
+        .welcome-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            background: linear-gradient(rgba(255, 248, 231, 0.9), rgba(255, 248, 231, 0.9)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%238B4513" opacity="0.05"/></svg>');
+        }
+
+        .logo-container {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .logo-img {
+            height: 180px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 20px rgba(139, 69, 19, 0.3));
+        }
+
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--brown);
+            margin-top: 20px;
+            text-shadow: 2px 2px 4px rgba(139, 69, 19, 0.2);
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo-text::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--brown-light));
+            border-radius: 2px;
+        }
+
+        .welcome-quote {
+            font-size: 1.8rem;
+            color: var(--brown-light);
+            font-weight: 600;
+            margin: 30px 0;
+            font-style: italic;
+            max-width: 800px;
+            line-height: 1.4;
+            padding: 0 20px;
+        }
+
+        .welcome-quote span {
+            color: var(--gold-dark);
+            font-weight: 700;
+        }
+
+        .contact-info {
+            background: var(--white);
+            padding: 25px 40px;
+            border-radius: 20px;
+            margin-top: 30px;
+            box-shadow: var(--shadow);
+            border: 3px solid var(--gold);
+        }
+
+        .contact-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--brown);
+            margin-bottom: 10px;
+        }
+
+        .contact-detail {
+            font-size: 1.2rem;
+            color: var(--brown-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .contact-detail i {
+            color: var(--gold);
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--brown-light) 100%);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 20px 60px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 40px;
+            box-shadow: 0 8px 20px rgba(139, 69, 19, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.7s;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(139, 69, 19, 0.4);
+        }
+
+        .start-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Tela 2 - Comer aqui ou Levar */
+        .choice-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 40px;
+        }
+
+        .screen-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--brown);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .screen-subtitle {
+            font-size: 1.2rem;
+            color: var(--brown-light);
+            margin-bottom: 40px;
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .choice-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: 3px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .choice-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(139, 69, 19, 0.15);
+            border-color: var(--gold);
+        }
+
+        .choice-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--gold) 0%, var(--brown-light) 100%);
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.2);
+        }
+
+        .choice-card h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--brown);
+        }
+
+        .choice-card p {
+            color: var(--brown-light);
+            font-size: 1rem;
+        }
+
+        /* Tela 3 - Cardápio */
+        .menu-screen {
+            padding: 20px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .cart-mini {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(135deg, var(--brown) 0%, var(--brown-dark) 100%);
+            padding: 15px 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--white);
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.2);
+        }
+
+        .cart-mini:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(139, 69, 19, 0.3);
+        }
+
+        .cart-mini i {
+            font-size: 1.4rem;
+            color: var(--gold);
+        }
+
+        .cart-mini-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .cart-mini-info span {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .cart-mini-count {
+            background: var(--gold);
+            color: var(--brown);
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 800;
+            font-size: 0.8rem;
+        }
+
+        .menu-content {
+            display: flex;
+            gap: 30px;
+            height: calc(100% - 80px);
+        }
+
+        .menu-sidebar {
+            width: 220px;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border: 3px solid var(--gold);
+        }
+
+        .menu-categories {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .category-btn {
+            padding: 18px;
+            border: none;
+            background: var(--cream);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--brown);
+            border: 2px solid transparent;
+        }
+
+        .category-btn i {
+            font-size: 1.3rem;
+            width: 30px;
+            text-align: center;
+            color: var(--brown-light);
+        }
+
+        .category-btn.active {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--brown-light) 100%);
+            color: var(--white);
+            border-color: var(--gold);
+        }
+
+        .category-btn.active i {
+            color: var(--white);
+        }
+
+        .category-btn:hover:not(.active) {
+            background: var(--gold-light);
+            transform: translateX(5px);
+            border-color: var(--gold);
+        }
+
+        .menu-items-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--brown);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .menu-items {
+            flex: 1;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            padding-right: 10px;
+        }
+
+        .menu-item-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .menu-item-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(139, 69, 19, 0.15);
+            border-color: var(--gold);
+        }
+
+        .item-image {
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--gold) 0%, var(--brown-light) 100%);
+            position: relative;
+        }
+
+        .item-image i {
+            position: relative;
+            z-index: 1;
+        }
+
+        .item-content {
+            padding: 20px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .item-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--brown);
+        }
+
+        .item-price {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--brown-light);
+        }
+
+        .item-description {
+            color: var(--brown-light);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--brown-light) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(139, 69, 19, 0.2);
+        }
+
+        /* Tela 4 - Editar Pedido */
+        .order-screen {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .order-items {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 25px;
+            padding-right: 10px;
+        }
+
+        .order-item {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+        }
+
+        .order-item:hover {
+            border-color: var(--gold);
+        }
+
+        .order-item-info h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--brown);
+        }
+
+        .order-item-price {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--brown-light);
+        }
+
+        .order-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--cream);
+            border-radius: 15px;
+            padding: 10px;
+            border: 2px solid var(--gold);
+        }
+
+        .quantity-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+            border: none;
+            background: var(--white);
+            color: var(--brown);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition);
+            border: 2px solid var(--gold);
+        }
+
+        .quantity-btn:hover {
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        .quantity {
+            font-size: 1.2rem;
+            font-weight: 800;
+            min-width: 35px;
+            text-align: center;
+            color: var(--brown);
+        }
+
+        .remove-item {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            border: none;
+            background: rgba(139, 69, 19, 0.1);
+            color: var(--brown);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .remove-item:hover {
+            background: var(--brown);
+            color: var(--white);
+        }
+
+        .order-summary {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border: 3px solid var(--gold);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: var(--brown);
+        }
+
+        .summary-total {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--brown);
+            border-top: 3px solid var(--gold);
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .order-btn {
+            flex: 1;
+            padding: 18px;
+            border-radius: 15px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .order-btn.back {
+            background: var(--cream);
+            color: var(--brown);
+            border: 2px solid var(--gold);
+        }
+
+        .order-btn.continue {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--brown-light) 100%);
+            color: var(--white);
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.2);
+        }
+
+        .order-btn:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Tela 5 - Pagamento */
+        .payment-screen {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .payment-method {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: 3px solid transparent;
+        }
+
+        .payment-method:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+        }
+
+        .payment-method.selected {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.05) 0%, rgba(139, 69, 19, 0.05) 100%);
+        }
+
+        .payment-icon {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--brown);
+        }
+
+        .payment-method h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--brown);
+        }
+
+        .receipt-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 3px solid var(--gold);
+        }
+
+        .receipt-question {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--brown);
+        }
+
+        .receipt-options {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .receipt-option {
+            flex: 1;
+            padding: 18px;
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            color: var(--brown);
+        }
+
+        .receipt-option.selected {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--brown-light) 100%);
+            color: var(--white);
+            border-color: var(--brown-light);
+        }
+
+        .cpf-input {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .cpf-input.active {
+            display: block;
+        }
+
+        .cpf-input label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--brown);
+        }
+
+        .cpf-input input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: var(--transition);
+            color: var(--brown);
+        }
+
+        .cpf-input input:focus {
+            border-color: var(--brown-light);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+        }
+
+        .payment-total {
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-align: center;
+            margin: 25px 0;
+            color: var(--brown);
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(139, 69, 19, 0.1) 100%);
+            border-radius: 20px;
+            border: 3px solid var(--gold);
+        }
+
+        .payment-actions {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        /* Tela 6 - Conclusão */
+        .completion-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            text-align: center;
+            gap: 30px;
+            background: linear-gradient(rgba(255, 248, 231, 0.95), rgba(255, 248, 231, 0.95));
+        }
+
+        .completion-icon {
+            font-size: 6rem;
+            color: var(--success);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .order-number {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--brown);
+            padding: 20px 40px;
+            border-radius: 20px;
+            background: var(--white);
+            border: 3px solid var(--gold);
+            box-shadow: var(--shadow);
+        }
+
+        .status-message {
+            font-size: 1.3rem;
+            color: var(--brown-light);
+            margin-bottom: 20px;
+        }
+
+        .completion-message {
+            font-size: 1.1rem;
+            color: var(--brown-light);
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .new-order-btn {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--brown-light) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 20px;
+            padding: 18px 45px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 20px;
+            box-shadow: 0 8px 20px rgba(139, 69, 19, 0.3);
+        }
+
+        .new-order-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(139, 69, 19, 0.4);
+        }
+
+        /* Responsividade */
+        @media (max-width: 1024px) {
+            .container {
+                height: 100vh;
+                border-radius: 0;
+            }
+            
+            .sidebar {
+                width: 70px;
+                padding: 20px 0;
+            }
+            
+            .sidebar-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+            
+            .logo-text {
+                font-size: 2.8rem;
+            }
+            
+            .welcome-quote {
+                font-size: 1.5rem;
+            }
+            
+            .menu-content {
+                flex-direction: column;
+            }
+            
+            .menu-sidebar {
+                width: 100%;
+                padding: 20px;
+            }
+            
+            .menu-categories {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .category-btn {
+                min-width: 150px;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+            
+            .logo-text {
+                font-size: 2.2rem;
+            }
+            
+            .welcome-quote {
+                font-size: 1.3rem;
+            }
+            
+            .choice-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-items {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .payment-methods {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .order-actions, .payment-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-height: 800px) {
+            .logo-img {
+                height: 140px;
+            }
+            
+            .logo-text {
+                font-size: 2.5rem;
+            }
+            
+            .welcome-quote {
+                font-size: 1.3rem;
+                margin: 20px 0;
+            }
+            
+            .item-image {
+                height: 120px;
+            }
+            
+            .screen {
+                padding: 20px;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--brown-light) 100%);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar com botões -->
+        <div class="sidebar">
+            <button class="sidebar-btn active" title="Início" data-screen="1">
+                <i class="fas fa-home"></i>
+            </button>
+            <button class="sidebar-btn" title="Cardápio" data-screen="3">
+                <i class="fas fa-utensils"></i>
+            </button>
+            <button class="sidebar-btn" title="Pedido" data-screen="4">
+                <i class="fas fa-shopping-cart"></i>
+            </button>
+            <button class="sidebar-btn" title="Pagamento" data-screen="5">
+                <i class="fas fa-credit-card"></i>
+            </button>
+            <button class="sidebar-btn" title="Ajuda" id="helpBtn">
+                <i class="fas fa-question-circle"></i>
+            </button>
+        </div>
+        
+        <!-- Conteúdo Principal -->
+        <div class="main-content">
+            <div class="screen-container">
+                <!-- Tela 1: Bem-vindo -->
+                <div class="screen active" id="screen1">
+                    <div class="welcome-screen">
+                        <div class="logo-container">
+                            <img src="https://opudimperfeito.online/wp-content/uploads/2021/12/cropped-color.gif" alt="O Pudim Perfeito" class="logo-img">
+                            <h1 class="logo-text">O PUDIM PERFEITO</h1>
+                        </div>
+                        
+                        <div class="welcome-quote">
+                            "Fui atrás de felicidade e voltei com o <span>Pudim Perfeito</span>"
+                        </div>
+                        
+                        <div class="contact-info">
+                            <div class="contact-title">UNIDADE MAIS PRÓXIMA | ENTRE EM CONTATO</div>
+                            <div class="contact-detail">
+                                <i class="fas fa-phone"></i>
+                                <span>(11) 99999-9999</span>
+                            </div>
+                            <div class="contact-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Av. Principal, 1234 - Centro</span>
+                            </div>
+                        </div>
+                        
+                        <button class="start-btn" id="startBtn">
+                            <i class="fas fa-play-circle"></i> INICIAR ATENDIMENTO
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Tela 2: Comer aqui ou Levar para casa -->
+                <div class="screen" id="screen2">
+                    <div class="choice-screen">
+                        <h2 class="screen-title">Como você prefere?</h2>
+                        <p class="screen-subtitle">Selecione se vai comer no local ou levar para casa:</p>
+                        <div class="choice-grid">
+                            <div class="choice-card" id="eatInBtn">
+                                <div class="choice-icon">
+                                    <i class="fas fa-utensils"></i>
+                                </div>
+                                <div>
+                                    <h3>Comer aqui</h3>
+                                    <p>Desfrute no nosso ambiente climatizado</p>
+                                </div>
+                            </div>
+                            <div class="choice-card" id="takeOutBtn">
+                                <div class="choice-icon">
+                                    <i class="fas fa-home"></i>
+                                </div>
+                                <div>
+                                    <h3>Levar para casa</h3>
+                                    <p>Embalagem especial para viagem</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tela 3: Cardápio -->
+                <div class="screen menu-screen" id="screen3">
+                    <div class="menu-header">
+                        <h2 class="screen-title">Cardápio</h2>
+                        <div class="cart-mini" id="cartMiniBtn">
+                            <i class="fas fa-shopping-cart"></i>
+                            <div class="cart-mini-info">
+                                <span>R$ <span id="cartMiniTotal">0,00</span></span>
+                                <div class="cart-mini-count" id="cartMiniCount">0</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-content">
+                        <div class="menu-sidebar">
+                            <div class="menu-categories">
+                                <button class="category-btn active" data-category="pudim">
+                                    <i class="fas fa-egg"></i> Pudins
+                                </button>
+                                <button class="category-btn" data-category="sobremesa">
+                                    <i class="fas fa-birthday-cake"></i> Sobremesas
+                                </button>
+                                <button class="category-btn" data-category="bebida">
+                                    <i class="fas fa-glass-martini-alt"></i> Bebidas
+                                </button>
+                                <button class="category-btn" data-category="combo">
+                                    <i class="fas fa-gift"></i> Combos
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="menu-items-container">
+                            <h3 class="category-title" id="categoryTitle">Pudins</h3>
+                            <div class="menu-items" id="menuItems">
+                                <!-- Itens serão carregados dinamicamente -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tela 4: Editar Pedido -->
+                <div class="screen order-screen" id="screen4">
+                    <h2 class="screen-title">Seu Pedido</h2>
+                    <p class="screen-subtitle">Revise seu pedido e faça alterações se necessário</p>
+                    
+                    <div class="order-items" id="orderItems">
+                        <!-- Itens do pedido serão carregados dinamicamente -->
+                    </div>
+                    
+                    <div class="order-summary">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="orderSubtotal">R$ 0,00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Taxa de serviço:</span>
+                            <span>R$ 0,00</span>
+                        </div>
+                        <div class="summary-row summary-total">
+                            <span>Total:</span>
+                            <span id="orderTotal">R$ 0,00</span>
+                        </div>
+                        
+                        <div class="order-actions">
+                            <button class="order-btn back" id="backToMenuBtn">
+                                <i class="fas fa-arrow-left"></i> Voltar ao Cardápio
+                            </button>
+                            <button class="order-btn continue" id="continueToPaymentBtn">
+                                Continuar para Pagamento <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tela 5: Métodos de Pagamento -->
+                <div class="screen payment-screen" id="screen5">
+                    <h2 class="screen-title">Pagamento</h2>
+                    <p class="screen-subtitle">Selecione a forma de pagamento e finalize seu pedido</p>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-method" data-method="credit">
+                            <div class="payment-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <h3>Cartão de Crédito</h3>
+                        </div>
+                        <div class="payment-method" data-method="debit">
+                            <div class="payment-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <h3>Cartão de Débito</h3>
+                        </div>
+                        <div class="payment-method" data-method="pix">
+                            <div class="payment-icon">
+                                <i class="fas fa-qrcode"></i>
+                            </div>
+                            <h3>PIX</h3>
+                        </div>
+                        <div class="payment-method" data-method="voucher">
+                            <div class="payment-icon">
+                                <i class="fas fa-ticket-alt"></i>
+                            </div>
+                            <h3>Voucher</h3>
+                        </div>
+                    </div>
+                    
+                    <div class="receipt-section">
+                        <div class="receipt-question">Deseja incluir CPF na nota fiscal?</div>
+                        
+                        <div class="receipt-options">
+                            <div class="receipt-option" data-receipt="no">
+                                Não, obrigado
+                            </div>
+                            <div class="receipt-option selected" data-receipt="yes">
+                                Sim, incluir CPF
+                            </div>
+                        </div>
+                        
+                        <div class="cpf-input active" id="cpfInput">
+                            <label for="cpfNumber">Digite seu CPF:</label>
+                            <input type="text" id="cpfNumber" placeholder="000.000.000-00" maxlength="14">
+                        </div>
+                    </div>
+                    
+                    <div class="payment-total" id="paymentScreenTotal">
+                        Total: R$ 0,00
+                    </div>
+                    
+                    <div class="payment-actions">
+                        <button class="order-btn back" id="backToOrderBtn">
+                            <i class="fas fa-arrow-left"></i> Voltar ao Pedido
+                        </button>
+                        <button class="order-btn continue" id="confirmPaymentBtn">
+                            Confirmar Pagamento <i class="fas fa-check-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Tela 6: Conclusão -->
+                <div class="screen completion-screen" id="screen6">
+                    <div class="completion-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    
+                    <div>
+                        <h2 class="screen-title">Pedido Concluído!</h2>
+                        <div class="status-message" id="statusMessage">Aguardando processamento do pagamento...</div>
+                        
+                        <div class="order-number">
+                            Pedido #<span id="finalOrderNumber">3247</span>
+                        </div>
+                        
+                        <p class="completion-message">
+                            Seu pedido foi enviado para a cozinha e será preparado rapidamente. 
+                            O pagamento está sendo processado no terminal. Obrigado por escolher O Pudim Perfeito!
+                        </p>
+                    </div>
+                    
+                    <button class="new-order-btn" id="newOrderBtn">
+                        <i class="fas fa-redo"></i> Fazer Novo Pedido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados do cardápio
+        const menuData = {
+            pudim: [
+                { id: 1, name: "Pudim de Leite Moça", description: "Pudim tradicional feito com Leite Moça", price: 12.90, icon: "fas fa-egg" },
+                { id: 2, name: "Pudim de Coco", description: "Delicioso pudim com sabor de coco ralado", price: 13.90, icon: "fas fa-cookie-bite" },
+                { id: 3, name: "Pudim de Paçoquinha", description: "Pudim com sabor de paçoca e amendoim", price: 14.90, icon: "fas fa-candy-cane" },
+                { id: 4, name: "Pudim de Nutella", description: "Pudim cremoso com Nutella e avelã", price: 16.90, icon: "fas fa-utensil-spoon" },
+                { id: 5, name: "Pudim de Chocolate Belga", description: "Pudim premium com chocolate belga", price: 17.90, icon: "fas fa-mortar-pestle" },
+                { id: 6, name: "Pudim de Pistache", description: "Pudim sofisticado com pistache", price: 18.90, icon: "fas fa-ice-cream" },
+                { id: 7, name: "Família 1 kg (Encomenda)", description: "Pudim família para 6 pessoas", price: 49.90, icon: "fas fa-gift" }
+            ],
+            sobremesa: [
+                { id: 8, name: "Torta de Limão", description: "Torta com recheio de limão siciliano", price: 10.90, icon: "fas fa-pie" },
+                { id: 9, name: "Mousse de Chocolate", description: "Mousse cremoso de chocolate meio amargo", price: 9.90, icon: "fas fa-ice-cream" },
+                { id: 10, name: "Cheesecake de Morango", description: "Cheesecake com calda de morango", price: 14.90, icon: "fas fa-cheese" }
+            ],
+            bebida: [
+                { id: 11, name: "Café Expresso", description: "Café puro e encorpado", price: 5.90, icon: "fas fa-coffee" },
+                { id: 12, name: "Suco de Laranja Natural", description: "Suco fresco de laranja", price: 8.90, icon: "fas fa-glass-whiskey" },
+                { id: 13, name: "Refrigerante 350ml", description: "Coca-Cola, Guaraná, Fanta", price: 6.90, icon: "fas fa-wine-bottle" },
+                { id: 14, name: "Água Mineral 500ml", description: "Água com ou sem gás", price: 4.90, icon: "fas fa-tint" },
+                { id: 15, name: "Milkshake de Chocolate", description: "Milkshake cremoso de chocolate", price: 12.90, icon: "fas fa-cocktail" },
+                { id: 16, name: "Chá Gelado", description: "Chá verde ou mate com limão", price: 7.90, icon: "fas fa-mug-hot" }
+            ],
+            combo: [
+                { id: 17, name: "Combo Casal", description: "2 pudins + 2 bebidas", price: 39.90, icon: "fas fa-heart" },
+                { id: 18, name: "Combo Família", description: "4 pudins + 4 bebidas", price: 69.90, icon: "fas fa-users" },
+                { id: 19, name: "Combo Doce+Salgado", description: "Pudim + Salgado + Bebida", price: 24.90, icon: "fas fa-hamburger" }
+            ]
+        };
+
+        // Estado da aplicação
+        let state = {
+            currentScreen: 1,
+            orderType: '',
+            cart: [],
+            selectedPayment: '',
+            needReceipt: 'yes',
+            subtotal: 0,
+            total: 0,
+            orderNumber: Math.floor(1000 + Math.random() * 9000)
+        };
+
+        // Elementos da tela
+        const screens = {
+            1: document.getElementById('screen1'),
+            2: document.getElementById('screen2'),
+            3: document.getElementById('screen3'),
+            4: document.getElementById('screen4'),
+            5: document.getElementById('screen5'),
+            6: document.getElementById('screen6')
+        };
+
+        // Inicialização dos elementos
+        const startBtn = document.getElementById('startBtn');
+        const sidebarBtns = document.querySelectorAll('.sidebar-btn');
+        const helpBtn = document.getElementById('helpBtn');
+        const eatInBtn = document.getElementById('eatInBtn');
+        const takeOutBtn = document.getElementById('takeOutBtn');
+        const cartMiniBtn = document.getElementById('cartMiniBtn');
+        const cartMiniTotal = document.getElementById('cartMiniTotal');
+        const cartMiniCount = document.getElementById('cartMiniCount');
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const categoryTitle = document.getElementById('categoryTitle');
+        const menuItems = document.getElementById('menuItems');
+        const orderItems = document.getElementById('orderItems');
+        const orderSubtotal = document.getElementById('orderSubtotal');
+        const orderTotal = document.getElementById('orderTotal');
+        const backToMenuBtn = document.getElementById('backToMenuBtn');
+        const continueToPaymentBtn = document.getElementById('continueToPaymentBtn');
+        const paymentMethods = document.querySelectorAll('.payment-method');
+        const receiptOptions = document.querySelectorAll('.receipt-option');
+        const cpfInput = document.getElementById('cpfInput');
+        const cpfNumber = document.getElementById('cpfNumber');
+        const paymentScreenTotal = document.getElementById('paymentScreenTotal');
+        const backToOrderBtn = document.getElementById('backToOrderBtn');
+        const confirmPaymentBtn = document.getElementById('confirmPaymentBtn');
+        const statusMessage = document.getElementById('statusMessage');
+        const finalOrderNumber = document.getElementById('finalOrderNumber');
+        const newOrderBtn = document.getElementById('newOrderBtn');
+
+        // Função para alternar entre telas
+        function showScreen(screenNumber) {
+            // Atualizar botões da sidebar
+            sidebarBtns.forEach(btn => {
+                if (btn.getAttribute('data-screen') == screenNumber) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            // Esconder todas as telas
+            Object.values(screens).forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // Mostrar a tela desejada
+            screens[screenNumber].classList.add('active');
+            state.currentScreen = screenNumber;
+        }
+
+        // Função para atualizar o carrinho
+        function updateCart() {
+            // Calcular totais
+            state.subtotal = state.cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            state.total = state.subtotal;
+            
+            // Atualizar mini carrinho
+            const itemCount = state.cart.reduce((total, item) => total + item.quantity, 0);
+            cartMiniCount.textContent = itemCount;
+            cartMiniTotal.textContent = state.total.toFixed(2);
+            
+            // Atualizar tela de pedido
+            updateOrderScreen();
+            
+            // Atualizar total na tela de pagamento
+            paymentScreenTotal.textContent = `Total: R$ ${state.total.toFixed(2)}`;
+        }
+
+        // Função para atualizar a tela de pedido
+        function updateOrderScreen() {
+            orderItems.innerHTML = '';
+            
+            if (state.cart.length === 0) {
+                orderItems.innerHTML = `
+                    <div style="text-align: center; padding: 60px 20px; color: #8B4513;">
+                        <i class="fas fa-shopping-cart" style="font-size: 4rem; margin-bottom: 20px; opacity: 0.3;"></i>
+                        <h3 style="font-size: 1.5rem; margin-bottom: 10px;">Seu pedido está vazio</h3>
+                        <p>Adicione itens deliciosos do nosso cardápio!</p>
+                    </div>
+                `;
+            } else {
+                state.cart.forEach(item => {
+                    const orderItem = document.createElement('div');
+                    orderItem.className = 'order-item';
+                    orderItem.innerHTML = `
+                        <div class="order-item-info">
+                            <h4>${item.name}</h4>
+                            <div class="order-item-price">R$ ${item.price.toFixed(2)}</div>
+                        </div>
+                        <div class="order-item-controls">
+                            <div class="quantity-control">
+                                <button class="quantity-btn decrease-btn" data-id="${item.id}">-</button>
+                                <span class="quantity">${item.quantity}</span>
+                                <button class="quantity-btn increase-btn" data-id="${item.id}">+</button>
+                            </div>
+                            <button class="remove-item" data-id="${item.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    orderItems.appendChild(orderItem);
+                });
+                
+                // Adicionar eventos aos botões do pedido
+                document.querySelectorAll('.decrease-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const id = parseInt(this.getAttribute('data-id'));
+                        updateItemQuantity(id, -1);
+                    });
+                });
+                
+                document.querySelectorAll('.increase-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const id = parseInt(this.getAttribute('data-id'));
+                        updateItemQuantity(id, 1);
+                    });
+                });
+                
+                document.querySelectorAll('.remove-item').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const id = parseInt(this.getAttribute('data-id'));
+                        removeFromCart(id);
+                    });
+                });
+            }
+            
+            // Atualizar totais
+            orderSubtotal.textContent = `R$ ${state.subtotal.toFixed(2)}`;
+            orderTotal.textContent = `R$ ${state.total.toFixed(2)}`;
+        }
+
+        // Função para adicionar item ao carrinho
+        function addToCart(item) {
+            const existingItem = state.cart.find(cartItem => cartItem.id === item.id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                state.cart.push({
+                    ...item,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            
+            // Feedback visual
+            const addButton = event.target.closest('.add-to-cart-btn');
+            if (addButton) {
+                const originalText = addButton.innerHTML;
+                addButton.innerHTML = '<i class="fas fa-check"></i> Adicionado!';
+                addButton.style.background = 'linear-gradient(135deg, #8B4513 0%, #D2691E 100%)';
+                
+                setTimeout(() => {
+                    addButton.innerHTML = originalText;
+                    addButton.style.background = '';
+                }, 1500);
+            }
+        }
+
+        // Função para atualizar quantidade de item
+        function updateItemQuantity(id, change) {
+            const item = state.cart.find(item => item.id === id);
+            
+            if (item) {
+                item.quantity += change;
+                
+                if (item.quantity <= 0) {
+                    removeFromCart(id);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+
+        // Função para remover item do carrinho
+        function removeFromCart(id) {
+            state.cart = state.cart.filter(item => item.id !== id);
+            updateCart();
+        }
+
+        // Função para carregar itens do menu por categoria
+        function loadMenuItems(category) {
+            menuItems.innerHTML = '';
+            const items = menuData[category];
+            
+            if (!items) return;
+            
+            items.forEach(item => {
+                const menuItem = document.createElement('div');
+                menuItem.className = 'menu-item-card';
+                menuItem.innerHTML = `
+                    <div class="item-image">
+                        <i class="${item.icon}"></i>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-price">R$ ${item.price.toFixed(2)}</div>
+                        </div>
+                        <div class="item-description">${item.description}</div>
+                        <button class="add-to-cart-btn" data-id="${item.id}">
+                            <i class="fas fa-cart-plus"></i> Adicionar
+                        </button>
+                    </div>
+                `;
+                menuItems.appendChild(menuItem);
+            });
+            
+            // Adicionar eventos aos botões de adicionar ao carrinho
+            document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    // Encontrar o item em qualquer categoria
+                    let item = null;
+                    for (const category in menuData) {
+                        const found = menuData[category].find(item => item.id === id);
+                        if (found) {
+                            item = found;
+                            break;
+                        }
+                    }
+                    if (item) {
+                        addToCart(item);
+                    }
+                });
+            });
+        }
+
+        // Formatar CPF
+        function formatCPF(cpf) {
+            cpf = cpf.replace(/\D/g, '');
+            cpf = cpf.replace(/(\d{3})(\d)/, '$1.$2');
+            cpf = cpf.replace(/(\d{3})(\d)/, '$1.$2');
+            cpf = cpf.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+            return cpf;
+        }
+
+        // Inicializar a aplicação
+        function init() {
+            // Event Listeners
+            
+            // Sidebar buttons
+            sidebarBtns.forEach(btn => {
+                if (btn.getAttribute('data-screen')) {
+                    btn.addEventListener('click', function() {
+                        const screenNumber = parseInt(this.getAttribute('data-screen'));
+                        showScreen(screenNumber);
+                    });
+                }
+            });
+            
+            // Botão de ajuda
+            helpBtn.addEventListener('click', () => {
+                alert('Para ajuda, chame um de nossos atendentes. Tel: (11) 99999-9999');
+            });
+            
+            // Tela 1 -> Tela 2
+            startBtn.addEventListener('click', () => showScreen(2));
+            
+            // Tela 2 -> Tela 3
+            eatInBtn.addEventListener('click', () => {
+                state.orderType = 'eatIn';
+                showScreen(3);
+            });
+            
+            takeOutBtn.addEventListener('click', () => {
+                state.orderType = 'takeOut';
+                showScreen(3);
+            });
+            
+            // Categorias do menu
+            categoryButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    
+                    // Atualizar botão ativo
+                    categoryButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Atualizar título
+                    const categoryNames = {
+                        pudim: 'Pudins',
+                        sobremesa: 'Sobremesas',
+                        bebida: 'Bebidas',
+                        combo: 'Combos'
+                    };
+                    categoryTitle.textContent = categoryNames[category];
+                    
+                    // Carregar itens
+                    loadMenuItems(category);
+                });
+            });
+            
+            // Mini carrinho -> Tela 4
+            cartMiniBtn.addEventListener('click', () => {
+                if (state.cart.length > 0) {
+                    showScreen(4);
+                } else {
+                    alert('Seu carrinho está vazio. Adicione itens primeiro.');
+                }
+            });
+            
+            // Tela 4 -> Tela 3
+            backToMenuBtn.addEventListener('click', () => showScreen(3));
+            
+            // Tela 4 -> Tela 5
+            continueToPaymentBtn.addEventListener('click', () => {
+                if (state.cart.length === 0) {
+                    alert('Adicione itens ao seu pedido antes de prosseguir para o pagamento.');
+                    return;
+                }
+                showScreen(5);
+            });
+            
+            // Métodos de pagamento
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', function() {
+                    // Remover seleção anterior
+                    paymentMethods.forEach(m => m.classList.remove('selected'));
+                    
+                    // Selecionar novo método
+                    this.classList.add('selected');
+                    state.selectedPayment = this.getAttribute('data-method');
+                });
+            });
+            
+            // Opções de nota fiscal
+            receiptOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remover seleção anterior
+                    receiptOptions.forEach(o => o.classList.remove('selected'));
+                    
+                    // Selecionar nova opção
+                    this.classList.add('selected');
+                    state.needReceipt = this.getAttribute('data-receipt');
+                    
+                    // Mostrar/ocultar campo CPF
+                    if (state.needReceipt === 'yes') {
+                        cpfInput.classList.add('active');
+                    } else {
+                        cpfInput.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Formatar CPF enquanto digita
+            cpfNumber.addEventListener('input', function() {
+                this.value = formatCPF(this.value);
+            });
+            
+            // Tela 5 -> Tela 4
+            backToOrderBtn.addEventListener('click', () => showScreen(4));
+            
+            // Tela 5 -> Tela 6 (Confirmar pagamento)
+            confirmPaymentBtn.addEventListener('click', () => {
+                if (!state.selectedPayment) {
+                    alert('Por favor, selecione uma forma de pagamento.');
+                    return;
+                }
+                
+                if (state.needReceipt === 'yes' && !cpfNumber.value) {
+                    alert('Por favor, informe seu CPF para a nota fiscal.');
+                    return;
+                }
+                
+                // Gerar novo número de pedido
+                state.orderNumber = Math.floor(1000 + Math.random() * 9000);
+                finalOrderNumber.textContent = state.orderNumber;
+                
+                // Simular processamento de pagamento
+                showScreen(6);
+                
+                // Simular envio para maquininha
+                setTimeout(() => {
+                    statusMessage.textContent = 'Pagamento aprovado! Preparando seu pedido...';
+                    
+                    setTimeout(() => {
+                        statusMessage.textContent = 'Pedido finalizado com sucesso!';
+                    }, 2000);
+                }, 3000);
+                
+                console.log('Pedido enviado para maquininha/terminal de pagamento');
+                console.log('Forma de pagamento:', state.selectedPayment);
+                console.log('CPF na nota:', state.needReceipt === 'yes' ? cpfNumber.value : 'Não');
+                console.log('Valor total:', state.total);
+            });
+            
+            // Tela 6 -> Tela 1 (Novo pedido)
+            newOrderBtn.addEventListener('click', () => {
+                // Resetar estado
+                state.cart = [];
+                state.selectedPayment = '';
+                state.needReceipt = 'yes';
+                state.subtotal = 0;
+                state.total = 0;
+                cpfNumber.value = '';
+                
+                // Resetar seleções
+                paymentMethods.forEach(m => m.classList.remove('selected'));
+                receiptOptions.forEach(o => o.classList.remove('selected'));
+                document.querySelector('[data-receipt="yes"]').classList.add('selected');
+                cpfInput.classList.add('active');
+                
+                // Voltar para tela inicial
+                showScreen(1);
+                updateCart();
+            });
+            
+            // Carregar menu inicial
+            loadMenuItems('pudim');
+            
+            // Inicializar carrinho
+            updateCart();
+        }
+
+        // Inicializar a aplicação quando o DOM estiver pronto
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
